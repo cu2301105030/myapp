@@ -4,6 +4,9 @@ var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 
+// --- CORS の読み込み ---
+var cors = require('cors');
+
 // --- mongoose と dotenv の読み込み ---
 var mongoose = require('mongoose');
 require('dotenv').config();
@@ -14,12 +17,13 @@ var yesnoRouter = require('./routes/yesno');
 
 var app = express();
 
-mongoose.connect(
-  "mongodb://2301105030eq_db_user:o0qSVaJ5xv8zAcYj@ac-2sqc7yr-shard-00-00.cpg6myk.mongodb.net:27017,ac-2sqc7yr-shard-00-01.cpg6myk.mongodb.net:27017,ac-2sqc7yr-shard-00-02.cpg6myk.mongodb.net:27017/sample_db?ssl=true&replicaSet=atlas-13r59d-shard-0&authSource=admin&appName=my-app-db"
-)
+// --- CORS を有効にする（フロントエンドからのアクセス許可） ---
+app.use(cors());
 
+// --- MongoDB 接続（接続文字列は .env から読み込み） ---
+mongoose.connect(process.env.MONGODB_URI)
 .then(() => {
-  console.log('MongoDB に正常に接続しました');
+    console.log('MongoDB に正常に接続しました');
 })
 .catch(function(err) {
     console.error('MongoDB 接続エラー:', err);
